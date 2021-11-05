@@ -77,6 +77,6 @@ local app = UI_App({
 By default, Cobalt does not forward any non-standard events. If you want to use any event not handled here (for example rednet, custom timers, etc), you will need to add 4 lines of code to the init.lua file in Cobalt:
 ```
 else
-	if cobalt.eventhandler then cobalt.eventhandler(e, a, b, c, d, e) end
+	if cobalt.eventhandler then cobalt.eventhandler(event, a, b, c, d, e) end
 ```
 These lines should be added on line 110 (in the timer if-statement), and on line 124 (after all of the elseif's).
