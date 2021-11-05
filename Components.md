@@ -8,13 +8,13 @@ A Container is an object that has logic for handling other objects contained wit
 
 The Container also registers several event callbacks in order to handle Component focus. This way, the Container can tell each each component inside it when to have focus or not, as well as forwarding events like keypresses to the focused component.
 
+## App
+This is the top-level component in the hierarchy. It is a Container that handles initialization, hooks into relevant Cobalt events, and exposes several event callbacks itself that you can use to add your own application functionality.
+
 # Additional Components
 
 ## Window
 The Window class is simply a Container with additional styling. It has a colored border and a title.
-
-## App
-This is the top-level component in the hierarchy. It is a Container that handles initialization, hooks into relevant Cobalt events, and exposes several event callbacks itself that you can use to add application functionality.
 
 ## Text
 The Text components purpose is to display a string and provides some functionality for automatically resizing the component according to the string length, as well as some common text properties like padding and alignment.
