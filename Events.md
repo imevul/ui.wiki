@@ -6,7 +6,7 @@ The App component exposes several standard events for you to use:
 * `update(dt)` - Triggered from Cobalt for each tick of the update timer. The `dt` parameter is the delta time since the last update.
 * `keyPressed(key, keyCode)` - Triggered when a key is pressed. `key` is the name of the pressed key, and `keyCode` is the corresponding key code.
 * `keyReleased(key, keyCode)` - Triggered when a key is released (no longer pressed)
-* `mousePressed(x, y, button)` - Triggered when a mouse button is pressed. `x` and `y` are the mouse coordinates, and `button` is the mouse button that was released.
+* `mousePressed(x, y, button)` - Triggered when a mouse button is pressed. `x` and `y` are the mouse coordinates, and `button` is the mouse button that was pressed.
 * `mouseReleased(x, y, button)` - Triggered when a mouse button is released.
 * `textInput(char)` - Triggered from the Cobalt when text is entered. `char` is the character being entered.
 
