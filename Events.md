@@ -8,7 +8,7 @@ The App component exposes several standard events for you to use:
 * `keyReleased(key, keyCode)` - Triggered when a key is released (no longer pressed)
 * `mousePressed(x, y, button)` - Triggered when a mouse button is pressed. `x` and `y` are the mouse coordinates, and `button` is the mouse button that was pressed.
 * `mouseReleased(x, y, button)` - Triggered when a mouse button is released.
-* `textInput(char)` - Triggered from the Cobalt when text is entered. `char` is the character being entered.
+* `textInput(char)` - Triggered from Cobalt when text is entered by the user. `char` is the character being entered.
 
 These events will also be forwarded to any components inside it, as long as the containers in the hierarchy is listening to them. The events that are forwarded by the Container component include:
 * `keyPressed(key, keyCode)`
