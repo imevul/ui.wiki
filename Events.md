@@ -46,7 +46,7 @@ local app = UI_App({
 
 An example for how this could look on a Button component:
 ```
-win:add(UI_Button({
+local button = UI_Button({
 	text = 'X',
 	color = colors.red,
 	callbacks = {
@@ -54,7 +54,7 @@ win:add(UI_Button({
 			app:quit()
 		end
 	}
-}), win.width - 1, 0)
+}
 ```
 
 In order to catch any non-standard event, you would do something like this:
