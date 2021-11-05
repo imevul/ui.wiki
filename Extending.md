@@ -6,6 +6,8 @@ Pick an existing component to use as a base. This can be either Object or Contai
 ### Step 2 - Boilerplate
 Add the boilerplate code to set up the component in a new file that is named the same as the new class. This will include the args, ui, and cobalt references at the top, followed by your class definition. You also need to make sure you return the new class at the end of the file.
 
+You should also register your component in the init.lua file, for example: `UI_MyComponent = loadModule('MyComponent')`
+
 ### Step 3 - Class definition
 Add any needed setup logic to the constructor (the function in your class definition). Also implement the _draw() and _render() functions if the component will draw anything to the screen. You should stick to drawing to the local canvas unless you know what you're getting yourself into. Remember to call the parent _draw() function as well.
 
