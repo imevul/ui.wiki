@@ -2,8 +2,8 @@ It's very easy to get started! Just follow these instructions to get going.
 
 # Installation
 First make sure you install [Cobalt 2](https://github.com/ebernerd/cobalt-2), since it is a required dependency. Next, download the Imevul UI library and put it in the root directory of your in-game computer. There are many ways to do this, so just pick one that you prefer. Here are a few examples:
+* Run `pastebin run beC3s7jZ`
 * Putting the files in the /world/computercraft/computer/<YOUR COMPUTER ID> folder.
-* Downloading them in-game using a github client, wget, or similar.
 
 # How to use
 
