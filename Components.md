@@ -51,7 +51,7 @@ A Button with a drop-down menu. You define what components should be visible on 
 Panels are a category of container components that wrap more complex interaction inside of them.
 
 ## Panel
-The base Panel class. You can use this component stand-along just like the others. It's similar to a window.
+The base Panel class. You can use this component stand-alone just like the others. It's similar to a window.
 
 ## TabPanel
 A Panel that contain multiple tabs that you define. Will automatically create the related buttons and handle the layout of the internal components. Clicking on any of the TabButtons will cause the corresponding tab to be shown.
