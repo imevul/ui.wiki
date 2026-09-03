@@ -1,3 +1,3 @@
-Welcome to the wiki. Please see the different pages to the right for more details.
+Welcome to the Imevul UI wiki.
 
-If you want to jump straight into it, I suggest having a look at the [Getting Started](https://github.com/imevul/imevul-ui/wiki/Getting-Started) page.
+Start with [Getting Started](https://github.com/imevul/ui/wiki/Getting-Started), then [Events](https://github.com/imevul/ui/wiki/Events) and [Components](https://github.com/imevul/ui/wiki/Components).

@@ -1,22 +1,25 @@
-It's very easy to get started! Just follow these instructions to get going.
+It's very easy to get started.
 
 # Installation
-First make sure you install [Cobalt 2](https://github.com/ebernerd/cobalt-2), since it is a required dependency. Next, download the Imevul UI library and put it in the root directory of your in-game computer. There are many ways to do this, so just pick one that you prefer. Here are a few examples:
+
+Download the library onto the in-game computer (or mount it in CraftOS-PC). A few ways:
+
 * Run `pastebin run beC3s7jZ`
-* Putting the files in the /world/computercraft/computer/<YOUR COMPUTER ID> folder.
+* Clone the repo so the library lives at `/imevul/ui`
+* On the host, `make run` mounts the library read-only at `/imevul/ui`
+
+There is no separate graphics dependency. Drawing is `imevul/ui/lib/graphics.lua`.
 
 # How to use
 
-The different modules are made available with a `UI_` prefix, for example `UI_App`.
+`dofile` returns a table of constructors. Call `ui.exportGlobals()` only if you still want the old `UI_*` names.
 
 ```
 local ui = dofile('/imevul/ui/init.lua')
 
--- Create the application itself
-local app = UI_App({
+local app = ui.App({
 	callbacks = {
 		keyReleased = function(app, key, keyCode)
-			-- Make sure we can quit the application
 			if key == 'q' then
 				app:quit()
 			end
@@ -24,25 +27,22 @@ local app = UI_App({
 	}
 })
 
--- Create a window
-local win = UI_Window({
+local win = ui.Window({
 	title = 'My window',
 	width = app.width,
 	height = app.height
 })
-
--- Add the window as a child to the app
 app:add(win)
 
--- Create and add a text object as a child to the window
-win:add(UI_Text({
+win:add(ui.Text({
 	text = 'My text'
 }), 2, 2)
 
--- Start the main event loop
 app:initialize()
 ```
 
+Tab / Shift-Tab move focus, click empty space to clear it, Enter clicks a `default = true` Button, and Escape closes a closable window or hides a modal.
+
 # More examples
 
-I also recommend you take a look at the [examples](https://github.com/imevul/imevul-ui/tree/master/imevul/ui/examples) if you want to learn more.
+See [examples](https://github.com/imevul/ui/tree/master/imevul/ui/examples) (`example-basic.lua`, `example-widgets.lua`, `example-advanced.lua`).

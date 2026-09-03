@@ -1,75 +1,87 @@
 # Core Components
 
 ## Object
-The base component that all other components derive from. This class defines a common set of properties that all components will have, such as width, height, configuration, callbacks, and an internal canvas reference. All components only have to care about how they should be rendered to their own canvas. There's no need to know where the component will be placed in the application. The Container will take care of drawing each components canvas to their canvas, and so on.
+The base component that all other components derive from. Common properties include width, height, configuration, callbacks, tooltip, and an internal canvas. A widget only draws to its own canvas. The parent Container composites those canvases.
 
 ## Container
-A Container is an object that has logic for handling other objects contained within itself. This is what provides the hierarchical drawing of components. The Container provides methods for adding (or removing) components to itself on specific coordinates within its own canvas. It also takes care of telling those objects when they should render themselves, and also draws those components in their correct locations relative to the container itself.
-
-The Container also registers several event callbacks in order to handle Component focus. This way, the Container can tell each each component inside it when to have focus or not, as well as forwarding events like keypresses to the focused component.
+Holds child objects, draws them, and forwards events. `add` / `remove` place children on its canvas. Document order is used for layout and Tab focus; paint and hit-test use draw-order copies.
 
 ## App
-This is the top-level component in the hierarchy. It is a Container that handles initialization, hooks into relevant Cobalt events, and exposes several event callbacks itself that you can use to add your own application functionality.
+Top-level Container. It runs `os.pullEvent`, presents the screen, and exposes application callbacks. See [Events](https://github.com/imevul/ui/wiki/Events).
 
 # Additional Components
 
 ## Window
-The Window class is simply a Container with additional styling. It has a colored border and a title.
+A Container with a colored border and a title. The frame is drawn after children so content cannot eat the chrome.
 
 ### ModalWindow
-An extension of Window that prevents mouse events from bypassing to elements behind it. Will always be drawn last. (Draw order with multiple ModalWindows visible at the same time is undefined.)
+A Window that blocks mouse events to widgets behind it and is drawn last.
 
 ## Text
-The Text components purpose is to display a string and provides some functionality for automatically resizing the component according to the string length, as well as some common text properties like padding and alignment.
+Displays a string. Can resize with the string length, and supports padding and alignment.
 
 ## Image
-A component that draws an image. Specify a source file to use. Compatible with Cobalt Image types (for example nfp - the format used by the `paint` program.)
+Draws an nfp / `paintutils` image from a source path.
 
 ## Button
-A Button is just a Text component with a background and border. Remember, all components can register callback events, so handling for example mouse clicks could also be done on a simple Text component.
+Text with a background. Use `onClick` or `mouseReleased`. Set `default = true` so Enter activates it when focus is not in an Input.
 
 ## Input
-An Input field for accepting text entered by the user. It builds on top of a regular Text component, but also handles receiving keypress events when focused. It exposes a couple of useful events to handle when the user is entering text, or has finished entering text. It also has a different visual style when focused, to indicate to the user that text can be entered.
+Text field with caret, overflow scroll, optional `maxLength`, arrows, and click-to-caret. `onChange` while typing, `onSubmit` on Enter.
+
+## NumberField
+Integer Input with `min` / `max` / `step`. Up and down arrows step the value.
 
 ## Checkbox
-The Checkbox extends the Text component to provide a checked/unchecked state for user input. Like the Input component, it has a different visual style when focused, and also handles one specific keypress event (the 'space' key) for toggling the checkbox state. Mouse click events are of course also handled.
+Checked / unchecked Text. Space or click toggles.
+
+## Radio / RadioGroup
+Radio is a Checkbox that selects an `optionValue` instead of toggling off. RadioGroup keeps one selection and exposes `getValue` / `setValue` / `onChange`.
 
 ## ToggleButton
-Basically a checkbox, but with a bit different styling.
+A Checkbox with different styling.
 
 ## Slider
-A progress Bar you can interact with. Comes with two different styles (STYLE_BAR and STYLE_SLIDER). The slider style has a single handle that indicates what the current value is, whereas the bar style looks just like a Bar component. Both keyboard (arrow keys) and mouse input is possible.
+An interactive Bar. `STYLE_SLIDER` (handle) or `STYLE_BAR`. Arrows and mouse both work.
 
 ## Bar
-Your standard progress bar component. It has a current value and max value, and will display a colored bar with a length proportional to the ratio between value and maxValue. It supports either a solid color, or changing the color depending on fill percentage.
+Progress meter from `value` / `minValue` / `maxValue`. Solid color or a fill gradient.
 
 ## DropDown
-A Button with a drop-down menu. You define what components should be visible on the menu.
+A Button that opens a menu of child components.
+
+## Tooltip
+A `?` Button that toggles the app tooltip bubble. Any Object may also set `tooltip` for focus / hover hints.
+
+## Dialog
+Callable helper (`ui.dialog` / `ui.alert` / `ui.confirm`) that opens a ModalWindow with a message and buttons.
 
 # Panels
 
-Panels are a category of container components that wrap more complex interaction inside of them.
-
 ## Panel
-The base Panel class. You can use this component stand-alone just like the others. It's similar to a window.
+A Container you can use stand-alone. Optional border and title.
+
+## List
+Scrollable item list. Children live on an inner ScrollPanel. An optional Slider is the scrollbar.
 
 ## TabPanel
-A Panel that contain multiple tabs that you define. Will automatically create the related buttons and handle the layout of the internal components. Clicking on any of the TabButtons will cause the corresponding tab to be shown.
+A Panel with tabs you define. Creates TabButtons and swaps the visible page.
 
 ### TabButton
-An extension of the Button class that has extra properties for tracking which tab they belong to.
+A Button that tracks which tab it belongs to.
 
 ## ScrollPanel
-A Panel where the internal canvas can be bigger than the component itself. The visible area can then be scrolled up/down/left/right using a mouse, and new sub-components will come into view. Can be set to either scale up automatically when you add components, or to keep a predefined internal canvas size.
+A Panel whose content can be larger than the widget. Mouse scroll moves the visible area. Can auto-grow when you add children.
 
 # Layouts
-Starting with version 1.1.0, there is support for defining layouts that containers can use. These automatically position child components in a container according to the layout rules. As usual, you can also extend the base Layout class and define your own.
+
+Containers can take a layout that positions children. You can extend the base Layout class.
 
 ## Layout
-The base Layout class. This one does nothing by itself. It's similar to having `nil` specified as a layout, at least based on the end-result.
+Does nothing by itself. Same end result as `layout = nil`.
 
 ## ListLayout
-Super easy layout. Comes with two options: `direction` and `spacing`. Direction can be either Direction.VERTICAL (default) or Direction.HORIZONTAL, and spacing defines how much space should exist between elements. This layout also considers padding on the parent.
+`direction` is `Direction.VERTICAL` (default) or `Direction.HORIZONTAL`. `spacing` is the gap between children. Honors parent padding.
 
 ## GridLayout
-Places elements in a grid. Specify number of columns and rows the grid should have, or you could try specifying one or both of them as 0 and let it figure out where to place things anyways. Note however that doing this, combined with `nil` width/height can have unexpected results.
+Places children in a grid. Set columns and/or rows, or leave one as 0 to compute the other. Combining that with `nil` width/height can surprise you.

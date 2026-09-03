@@ -1,36 +1,45 @@
-All interactions with the application will usually be through events and callbacks.
+All interactions with the application go through events and callbacks. App owns `os.pullEvent`; there is nothing to patch.
 
 # Standard events
-The App component exposes several standard events for you to use:
-* `load()` - Triggered from Cobalt when it has loaded.
-* `update(dt)` - Triggered from Cobalt for each tick of the update timer. The `dt` parameter is the delta time since the last update.
-* `keyPressed(key, keyCode)` - Triggered when a key is pressed. `key` is the name of the pressed key, and `keyCode` is the corresponding key code.
-* `keyReleased(key, keyCode)` - Triggered when a key is released (no longer pressed)
-* `mousePressed(x, y, button)` - Triggered when a mouse button is pressed. `x` and `y` are the mouse coordinates, and `button` is the mouse button that was pressed.
-* `mouseReleased(x, y, button)` - Triggered when a mouse button is released.
-* `textInput(char)` - Triggered from Cobalt when text is entered by the user. `char` is the character being entered.
 
-These events will also be forwarded to any components inside it, as long as the containers in the hierarchy is listening to them. The events that are forwarded by the Container component include:
+App exposes these callbacks:
+
+* `load()` - After the app has finished loading, before the loop presents the first frame.
+* `update(dt)` - Each tick of the update timer. `dt` is the delta time since the last update.
+* `keyPressed(key, keyCode)` - A key was pressed. `key` is the name, `keyCode` is the numeric code.
+* `keyReleased(key, keyCode)` - A key was released.
+* `mousePressed(x, y, button)` - A mouse button was pressed. Coordinates are 0-based.
+* `mouseReleased(x, y, button)` - A mouse button was released.
+* `mouseDrag(x, y, button)` - The mouse moved while a button is held.
+* `mouseScroll(x, y, direction)` - The scroll wheel moved.
+* `textInput(char)` - A character was typed.
+
+Clicking empty space or window chrome clears focus. Clicks outside an open modal do not steal that modal's focus.
+
+Container forwards these to children (focused widgets for keys / text; hit-tested widgets for mouse):
+
 * `keyPressed(key, keyCode)`
 * `keyReleased(key, keyCode)`
 * `mousePressed(x, y, button)`
 * `mouseReleased(x, y, button)`
+* `mouseDrag(x, y, button)`
+* `mouseScroll(x, y, direction)`
 * `textInput(char)`
 
-# Non-standard events
-The App component also defines a generic event handler in order to expose any other event triggered by your computer. This could include rednet, timers, etc. The event name for these will simply be whatever the original event was named. For example: `rednet_message`. (See: [Extending Cobalt](#extending-cobalt) section)
+# Other computer events
 
-# Additional events
-Some components expose their own events, for example the Input component will send an `onChange` event when the user is entering text, and an `onSubmit` event when the user is done entering text. The Object component also exposes `onFocus` and `onBlur` events, common to all components.
+Any event App does not handle itself is passed to `_eventHandler`, which calls `callbacks[event]` if present. The callback name is the original event name, for example `rednet_message` or `term_resize`.
+
+# Component events
+
+Some widgets add their own callbacks, for example Input `onChange` / `onSubmit`. Every Object also has `onFocus` and `onBlur`. Constructor `callbacks` can also include `onAdd`, `onRemove`, `onResize`, and `onSetVisible`.
 
 # Event handlers
-Event handlers/callbacks can be added to any component during initialization. They will be specified as a set of functions named the same as the event, and with the relevant arguments.
 
-An example where handlers is registered on the App component could look like this:
+Register callbacks on the constructor:
+
 ```
-local app = UI_App({
-	config = {
-	},
+local app = ui.App({
 	callbacks = {
 		keyReleased = function(app, key, keyCode)
 			if key == 'q' then
@@ -38,15 +47,16 @@ local app = UI_App({
 			end
 		end,
 		update = function(app, dt)
-			-- Perform some of your application logic
+			-- application logic
 		end
 	}
 })
 ```
 
-An example for how this could look on a Button component:
+On a Button:
+
 ```
-local button = UI_Button({
+local button = ui.Button({
 	text = 'X',
 	color = colors.red,
 	callbacks = {
@@ -54,29 +64,20 @@ local button = UI_Button({
 			app:quit()
 		end
 	}
-}
+})
 ```
 
-In order to catch any non-standard event, you would do something like this:
+Non-standard events use the CC event name:
+
 ```
-local app = UI_App({
-	config = {
-	},
+local app = ui.App({
 	callbacks = {
-		rednet_mesage = function(sender, message, protocol)
-			-- Handle the message
+		rednet_message = function(app, sender, message, protocol)
+			-- handle the message
 		end,
-		timer = function(app, dt)
-			-- Do something when one of your timers trigger
+		timer = function(app, id)
+			-- one of your timers fired (not the App tick)
 		end
 	}
 })
 ```
-
-# Extending Cobalt
-By default, Cobalt does not forward any non-standard events. If you want to use any event not handled here (for example rednet, custom timers, etc), you will need to add 4 lines of code to the init.lua file in Cobalt:
-```
-else
-	if cobalt.eventhandler then cobalt.eventhandler(event, a, b, c, d, e) end
-```
-These lines should be added on line 110 (in the timer if-statement), and on line 124 (after all of the elseif's).
